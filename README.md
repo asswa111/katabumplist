@@ -6,7 +6,7 @@
 > 本仓库默认未开启自动 `commit` 保活步骤，避免无限期污染提交记录。为防止到期断签，可任选以下方式应对：
 > 1. **定期续命**：每 60 天内提交一次任意改动，或在收到 GitHub 警告邮件后前往 **Actions -> Katabump Auto Renew** 手动点击续期/重新启用；
 > 2. **改为私有仓库（推荐自用）**：在仓库 **Settings -> Danger Zone** 转为 **Private**，可避开公有库 60 天规则（GitHub Free 账号私有库每月有 2,000 分钟免费额度，足够每日运行）；
-> 3. **自行增加保活提交**：参考上游在 `.github/workflows/renew.yml` 中配置 `contents: write` 并定期自动提交时间戳文件。
+> 3. **自行增加保活提交**：在 `.github/workflows/renew.yml` 中配置 `contents: write` 并定期自动提交时间戳文件。
 
 ## 🚀 katabump 自动续期（GitHub Actions）
 
