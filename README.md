@@ -1,3 +1,13 @@
+> [!WARNING]
+> **关于 GitHub Actions 定时任务（`schedule` / `cron`）60 天自动停用政策**
+>
+> 根据 GitHub 官方规则：在**公有仓库（Public）**中，若连续 **60 天**没有任何仓库活动（如代码提交 `commit` / `push` 等；仅靠 `cron` 自动运行工作流不计入活动），GitHub 将自动禁用该仓库的定时工作流（禁用前会发送邮件警告，之后静默停止）。此外，Fork 公有仓库后定时工作流默认关闭，需手动开启。
+>
+> 本仓库默认未开启自动 `commit` 保活步骤，避免无限期污染提交记录。为防止到期断签，可任选以下方式应对：
+> 1. **定期续命**：每 60 天内提交一次任意改动，或在收到 GitHub 警告邮件后前往 **Actions -> Katabump Auto Renew** 手动点击续期/重新启用；
+> 2. **改为私有仓库（推荐自用）**：在仓库 **Settings -> Danger Zone** 转为 **Private**，可避开公有库 60 天规则（GitHub Free 账号私有库每月有 2,000 分钟免费额度，足够每日运行）；
+> 3. **自行增加保活提交**：在 `.github/workflows/renew.yml` 中配置 `contents: write` 并定期自动提交时间戳文件。
+
 ## 🚀 katabump 自动续期（GitHub Actions）
 
 这是一个基于 GitHub Actions 的自动化脚本，用于定时登录自动续期[katabump](https://dashboard.katabump.com) 应用。
